@@ -24,6 +24,12 @@ export default function Navbar() {
   const hasDarkHero = isHome || isProjectDetail;
   const transparentMode = hasDarkHero && !scrolled && !mobileOpen;
 
+  const headerClasses = mobileOpen
+    ? 'bg-[#171715] border-[#2E2D29] text-[#F4F1EA]'
+    : transparentMode
+    ? 'bg-transparent border-transparent text-[#F4F1EA]'
+    : 'bg-[#F5F3EF] md:bg-[#F5F3EF]/95 border-[#D9D5CE]/80 text-[#20201D] md:backdrop-blur-md';
+
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 48);
@@ -95,11 +101,7 @@ export default function Navbar() {
         initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, delay: 0.1, ease: EDITORIAL_EASE }}
-        className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,color,border-color] duration-300 ease-out ${
-          transparentMode
-            ? 'bg-transparent border-transparent text-[#F4F1EA]'
-            : 'bg-[#F5F3EF]/95 border-[#D9D5CE]/80 text-[#20201D] backdrop-blur-md'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,color,border-color] duration-300 ease-out ${headerClasses}`}
       >
         <div className="mx-auto flex h-16 md:h-20 max-w-[1600px] items-center justify-between px-5 sm:px-6 md:px-10 lg:px-14">
           <Link
@@ -170,7 +172,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex lg:hidden items-center justify-center p-2 cursor-pointer"
+            className="inline-flex lg:hidden h-10 w-10 -mr-2 items-center justify-center cursor-pointer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
