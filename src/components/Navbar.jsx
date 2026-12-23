@@ -172,7 +172,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex lg:hidden h-10 w-10 -mr-2 items-center justify-center cursor-pointer"
+            className="inline-flex lg:hidden h-10 w-10 items-center justify-end cursor-pointer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -180,6 +180,7 @@ export default function Navbar() {
               {mobileOpen ? (
                 <motion.span
                   key="close"
+                  className="inline-flex items-center justify-center"
                   initial={{ rotate: -45, opacity: 0 }}
                   animate={{ rotate: 0, opacity: 1 }}
                   exit={{ rotate: 45, opacity: 0 }}
@@ -190,6 +191,7 @@ export default function Navbar() {
               ) : (
                 <motion.span
                   key="menu"
+                  className="inline-flex items-center justify-center"
                   initial={{ rotate: 45, opacity: 0 }}
                   animate={{ rotate: 0, opacity: 1 }}
                   exit={{ rotate: -45, opacity: 0 }}
@@ -210,12 +212,12 @@ export default function Navbar() {
             animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
             transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#171715] px-5 pt-24 pb-8 text-[#F4F1EA] lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-40 flex flex-col justify-between gap-10 bg-[#171715] px-5 sm:px-6 pt-20 pb-10 text-[#F4F1EA] lg:hidden overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
           >
-            <nav className="flex flex-col border-t border-[#2E2D29]">
+            <nav className="flex flex-col">
               {NAV_ITEMS.map((item, i) => (
                 <motion.div
                   key={item.label}
@@ -227,9 +229,9 @@ export default function Navbar() {
                   <Link
                     to={item.to}
                     onClick={(e) => handleNavClick(item, e)}
-                    className="flex items-baseline justify-between border-b border-[#2E2D29] py-5"
+                    className="flex items-baseline justify-between border-b border-[#2E2D29] py-4 sm:py-5"
                   >
-                    <span className="font-editorial text-4xl font-light tracking-tight">
+                    <span className="font-editorial text-[2.1rem] sm:text-4xl font-light tracking-tight leading-none">
                       {item.label}
                     </span>
                     <span className="text-[10px] uppercase tracking-[0.2em] text-[#A9A59C]">
