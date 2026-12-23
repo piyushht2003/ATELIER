@@ -18,4 +18,4 @@ Thumbs.db
 !.vscode/extensions.json
 
 # Raw high-res source PNGs (optimized web assets are committed in public/images/)
-images/
+/images/
